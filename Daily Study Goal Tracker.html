@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<!-- saved from url=(0052)file:///C:/Users/Manabesh/Downloads/index%20(1).html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Study Goal Tracker</title>
+    <style>
+        :root {
+            --color-white: rgba(255, 255, 255, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-cream-100: rgba(255, 255, 253, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-gray-400: rgba(119, 124, 124, 1);
+            --color-slate-500: rgba(98, 108, 113, 1);
+            --color-slate-900: rgba(19, 52, 59, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-teal-700: rgba(26, 104, 115, 1);
+            --color-red-500: rgba(192, 21, 47, 1);
+            --color-green-500: rgba(34, 197, 94, 1);
+            --color-orange-500: rgba(168, 75, 47, 1);
+            --color-purple-500: rgba(168, 85, 247, 1);
+            
+            --focus-ring: 0 0 0 3px rgba(33, 128, 141, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--color-cream-50);
+            color: var(--color-slate-900);
+            line-height: 1.5;
+        }
+
+        body {
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--color-teal-500) 0%, var(--color-teal-600) 100%);
+            border-radius: 12px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.95;
+        }
+
+        .date-display {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .card h2 {
+            font-size: 20px;
+            margin-bottom: 18px;
+            color: var(--color-slate-900);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-icon {
+            font-size: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--color-slate-900);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--color-gray-300);
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            color: var(--color-slate-900);
+            background: var(--color-cream-100);
+            transition: all 200ms ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--color-teal-500);
+            box-shadow: var(--focus-ring);
+            background: white;
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        button {
+            background: var(--color-teal-500);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 200ms ease;
+        }
+
+        button:hover {
+            background: var(--color-teal-600);
+        }
+
+        button:active {
+            background: var(--color-teal-700);
+        }
+
+        button:focus {
+            outline: none;
+            box-shadow: var(--focus-ring);
+        }
+
+        .btn-secondary {
+            background: var(--color-gray-300);
+            color: var(--color-slate-900);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-gray-400);
+        }
+
+        .btn-danger {
+            background: var(--color-red-500);
+        }
+
+        .btn-danger:hover {
+            background: #c41540;
+        }
+
+        .btn-success {
+            background: var(--color-green-500);
+        }
+
+        .btn-success:hover {
+            background: #16a34a;
+        }
+
+        .goal-item {
+            background: var(--color-gray-200);
+            border-left: 4px solid var(--color-teal-500);
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .goal-item.completed {
+            background: rgba(34, 197, 94, 0.1);
+            border-left-color: var(--color-green-500);
+            opacity: 0.7;
+        }
+
+        .goal-item.missed {
+            background: rgba(192, 21, 47, 0.1);
+            border-left-color: var(--color-red-500);
+        }
+
+        .goal-content {
+            flex: 1;
+        }
+
+        .goal-text {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--color-slate-900);
+        }
+
+        .goal-item.completed .goal-text {
+            text-decoration: line-through;
+            color: var(--color-gray-400);
+        }
+
+        .goal-time {
+            font-size: 12px;
+            color: var(--color-slate-500);
+            margin-top: 4px;
+        }
+
+        .goal-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .goal-actions button {
+            padding: 6px 12px;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--color-gray-400);
+        }
+
+        .empty-state-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 24px;
+            background: var(--color-gray-200);
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 16px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-teal-500), var(--color-green-500));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            transition: width 300ms ease;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .stat-box {
+            background: var(--color-gray-200);
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-teal-500);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--color-gray-400);
+            margin-top: 4px;
+        }
+
+        .section-divider {
+            height: 2px;
+            background: var(--color-gray-200);
+            margin: 20px 0;
+            border-radius: 1px;
+        }
+
+        .celebration {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%);
+            border-radius: 12px;
+            border: 2px solid var(--color-green-500);
+        }
+
+        .celebration-emoji {
+            font-size: 60px;
+            animation: bounce 1s infinite;
+            margin-bottom: 16px;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .celebration h3 {
+            font-size: 24px;
+            color: var(--color-green-500);
+            margin-bottom: 12px;
+        }
+
+        .quote {
+            background: linear-gradient(135deg, var(--color-purple-500) 0%, var(--color-teal-500) 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            font-style: italic;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-top: 16px;
+            box-shadow: 0 4px 12px rgba(168, 85, 247, 0.3);
+        }
+
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            border-bottom: 2px solid var(--color-gray-200);
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 12px 16px;
+            font-weight: 600;
+            color: var(--color-gray-400);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+            font-size: 14px;
+            transition: all 200ms ease;
+        }
+
+        .tab-btn.active {
+            color: var(--color-teal-500);
+            border-bottom-color: var(--color-teal-500);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .question-counter {
+            display: inline-block;
+            background: var(--color-teal-500);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📚 Daily Study Goal Tracker</h1>
+            <p class="date-display" id="dateDisplay">Wednesday 26 November, 2025</p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-grid">
+            <!-- Chapter Study Card -->
+            <div class="card">
+                <h2><span class="card-icon">📖</span> Today's Study Targets</h2>
+                
+                <div id="topicsContainer">
+                    <div class="topic-row">
+                        <div class="form-group">
+                            <label for="topicName_0">Chapter/Topic *</label>
+                            <input type="text" id="topicName_0" class="topic-name" placeholder="e.g., Unit and Dimension">
+                        </div>
+                        <div class="form-group">
+                            <label for="topicTime_0">Target Time *</label>
+                            <input type="time" id="topicTime_0" class="topic-time">
+                        </div>
+                        <button class="btn-secondary" onclick="removeTopicRow(0)" style="align-self: flex-end; padding: 10px 12px; margin-bottom: 0;">−</button>
+                    </div>
+                </div>
+
+                <button onclick="addTopicRow()" style="width: 100%; margin-bottom: 12px;" class="btn-secondary">+ Add Another Topic</button>
+
+                <div class="form-group">
+                    <label for="notes">Notes (Optional)</label>
+                    <textarea id="notes" placeholder="e.g., Focus on dimensional analysis" rows="2"></textarea>
+                </div>
+
+                <button onclick="addTarget()" style="width: 100%; margin-bottom: 20px;">+ Add All Targets</button>
+
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="switchTab(&#39;today&#39;)">Today</button>
+                    <button class="tab-btn" onclick="switchTab(&#39;carried&#39;)">Carried Forward</button>
+                </div>
+
+                <div id="today" class="tab-content active">
+                    <div id="todayTargets"><div class="empty-state"><div class="empty-state-icon">📭</div><p>No targets for today. Add one above!</p></div></div>
+                </div>
+
+                <div id="carried" class="tab-content">
+                    <div id="carriedTargets"><div class="empty-state"><div class="empty-state-icon">✅</div><p>All caught up! No carried forward targets.</p></div></div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <div class="stats">
+                    <div class="stat-box">
+                        <div class="stat-number" id="completedCount">0</div>
+                        <div class="stat-label">Completed</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" id="pendingCount">0</div>
+                        <div class="stat-label">Pending</div>
+                    </div>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%">0%</div>
+                </div>
+            </div>
+
+            <!-- Question Practice Card -->
+            <div class="card">
+                <h2><span class="card-icon">📝</span> Question Practice Goals</h2>
+
+                <div class="form-group">
+                    <label for="subject">Subject *</label>
+                    <select id="subject">
+                        <option value="">Select Subject</option>
+                        <option value="Physics">Physics</option>
+                        <option value="Chemistry">Chemistry</option>
+                        <option value="Biology">Biology</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="targetQuestions">Target Questions *</label>
+                    <input type="number" id="targetQuestions" placeholder="e.g., 25" min="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="questionsNotes">Notes (Optional)</label>
+                    <textarea id="questionsNotes" placeholder="e.g., Previous year questions" rows="2"></textarea>
+                </div>
+
+                <button onclick="addQuestionGoal()" style="width: 100%; margin-bottom: 20px;">+ Add Practice Goal</button>
+
+                <div id="practiceGoals"><div class="empty-state"><div class="empty-state-icon">❌</div><p>No practice goals yet. Add one above!</p></div></div>
+
+                <div class="section-divider"></div>
+
+                <div class="stats">
+                    <div class="stat-box">
+                        <div class="stat-number" id="totalQuestions">0</div>
+                        <div class="stat-label">Total Target</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" id="solvedQuestions">0</div>
+                        <div class="stat-label">Solved</div>
+                    </div>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="questionProgressFill" style="width: 0%">0%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Celebration Section -->
+        <div id="celebrationSection"></div>
+    </div>
+
+    <script>
+        // Data structure
+        let todayTargets = [];
+        let carriedTargets = [];
+        let practiceGoals = [];
+        let topicRowCount = 1;
+
+        // Initialize
+        function init() {
+            loadFromStorage();
+            updateDateDisplay();
+            checkNewDay();
+            renderAll();
+        }
+
+        function updateDateDisplay() {
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const today = new Date().toLocaleDateString('en-IN', options);
+            document.getElementById('dateDisplay').textContent = today;
+        }
+
+        function checkNewDay() {
+            const lastDate = localStorage.getItem('lastDate');
+            const today = new Date().toDateString();
+            
+            if (lastDate && lastDate !== today) {
+                // New day - move incomplete targets to carried forward
+                const incomplete = todayTargets.filter(t => !t.completed);
+                if (incomplete.length > 0) {
+                    carriedTargets.push(...incomplete);
+                    todayTargets = todayTargets.filter(t => t.completed);
+                }
+            }
+            localStorage.setItem('lastDate', today);
+        }
+
+        function addTopicRow() {
+            const container = document.getElementById('topicsContainer');
+            const newIndex = topicRowCount;
+            topicRowCount++;
+            
+            const newRow = document.createElement('div');
+            newRow.className = 'topic-row';
+            newRow.id = `topic-row-${newIndex}`;
+            newRow.innerHTML = `
+                <div class="form-group">
+                    <label for="topicName_${newIndex}">Chapter/Topic *</label>
+                    <input type="text" id="topicName_${newIndex}" class="topic-name" placeholder="e.g., Motion in Plane" />
+                </div>
+                <div class="form-group">
+                    <label for="topicTime_${newIndex}">Target Time *</label>
+                    <input type="time" id="topicTime_${newIndex}" class="topic-time" />
+                </div>
+                <button class="btn-secondary" onclick="removeTopicRow(${newIndex})" style="align-self: flex-end; padding: 10px 12px; margin-bottom: 0;">−</button>
+            `;
+            container.appendChild(newRow);
+        }
+
+        function removeTopicRow(index) {
+            const row = document.getElementById(`topic-row-${index}`);
+            if (row) {
+                row.remove();
+            }
+        }
+
+        function addTarget() {
+            const topicInputs = document.querySelectorAll('.topic-name');
+            const timeInputs = document.querySelectorAll('.topic-time');
+            const notes = document.getElementById('notes').value.trim();
+
+            let hasEmpty = false;
+            for (let i = 0; i < topicInputs.length; i++) {
+                if (!topicInputs[i].value.trim() || !timeInputs[i].value) {
+                    hasEmpty = true;
+                    break;
+                }
+            }
+
+            if (hasEmpty) {
+                alert('Please fill in all Chapter/Topic and Target Time fields!');
+                return;
+            }
+
+            if (topicInputs.length === 0) {
+                alert('Please add at least one topic!');
+                return;
+            }
+
+            for (let i = 0; i < topicInputs.length; i++) {
+                todayTargets.push({
+                    id: Date.now() + i,
+                    name: topicInputs[i].value.trim(),
+                    time: timeInputs[i].value,
+                    notes,
+                    completed: false,
+                    isCarried: false
+                });
+            }
+
+            clearInputs();
+            saveToStorage();
+            renderAll();
+            checkAllComplete();
+        }
+
+        function completeTarget(id, isCarried) {
+            const arr = isCarried ? carriedTargets : todayTargets;
+            const target = arr.find(t => t.id === id);
+            if (target) {
+                target.completed = !target.completed;
+            }
+            saveToStorage();
+            renderAll();
+            checkAllComplete();
+        }
+
+        function deleteTarget(id, isCarried) {
+            if (isCarried) {
+                carriedTargets = carriedTargets.filter(t => t.id !== id);
+            } else {
+                todayTargets = todayTargets.filter(t => t.id !== id);
+            }
+            saveToStorage();
+            renderAll();
+            checkAllComplete();
+        }
+
+        function addQuestionGoal() {
+            const subject = document.getElementById('subject').value;
+            const target = document.getElementById('targetQuestions').value;
+            const difficulty = document.getElementById('difficulty').value;
+            const notes = document.getElementById('questionsNotes').value.trim();
+
+            if (!subject || !target || !difficulty) {
+                alert('Please fill in Subject, Target Questions, and Difficulty Level!');
+                return;
+            }
+
+            practiceGoals.push({
+                id: Date.now(),
+                subject,
+                targetQuestions: parseInt(target),
+                difficulty,
+                solvedQuestions: 0,
+                notes
+            });
+
+            document.getElementById('subject').value = '';
+            document.getElementById('targetQuestions').value = '';
+            document.getElementById('difficulty').value = '';
+            document.getElementById('questionsNotes').value = '';
+
+            saveToStorage();
+            renderAll();
+            checkAllComplete();
+        }
+
+        function updateQuestionProgress(id, change) {
+            const goal = practiceGoals.find(g => g.id === id);
+            if (goal) {
+                goal.solvedQuestions = Math.max(0, Math.min(goal.targetQuestions, goal.solvedQuestions + change));
+            }
+            saveToStorage();
+            renderAll();
+            checkAllComplete();
+        }
+
+        function deleteQuestionGoal(id) {
+            practiceGoals = practiceGoals.filter(g => g.id !== id);
+            saveToStorage();
+            renderAll();
+            checkAllComplete();
+        }
+
+        function renderAll() {
+            renderTargets();
+            renderQuestionGoals();
+            updateStats();
+        }
+
+        function renderTargets() {
+            const todayDiv = document.getElementById('todayTargets');
+            const carriedDiv = document.getElementById('carriedTargets');
+
+            if (todayTargets.length === 0) {
+                todayDiv.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📭</div><p>No targets for today. Add one above!</p></div>';
+            } else {
+                todayDiv.innerHTML = todayTargets.map(t => renderTargetItem(t, false)).join('');
+            }
+
+            if (carriedTargets.length === 0) {
+                carriedDiv.innerHTML = '<div class="empty-state"><div class="empty-state-icon">✅</div><p>All caught up! No carried forward targets.</p></div>';
+            } else {
+                carriedDiv.innerHTML = carriedTargets.map(t => renderTargetItem(t, true)).join('');
+            }
+        }
+
+        function renderTargetItem(target, isCarried) {
+            const status = target.completed ? 'completed' : (isCarried ? 'missed' : '');
+            return `
+                <div class="goal-item ${status}">
+                    <input type="checkbox" class="checkbox" ${target.completed ? 'checked' : ''} 
+                           onchange="completeTarget(${target.id}, ${isCarried})">
+                    <div class="goal-content">
+                        <div class="goal-text">${target.name}</div>
+                        <div class="goal-time">⏰ Target: ${target.time}${target.notes ? ' • ' + target.notes : ''}</div>
+                    </div>
+                    <div class="goal-actions">
+                        <button class="btn-danger" onclick="deleteTarget(${target.id}, ${isCarried})">Delete</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderQuestionGoals() {
+            const container = document.getElementById('practiceGoals');
+            if (practiceGoals.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">❌</div><p>No practice goals yet. Add one above!</p></div>';
+                return;
+            }
+
+            container.innerHTML = practiceGoals.map(goal => {
+                const percentage = Math.round((goal.solvedQuestions / goal.targetQuestions) * 100);
+                const isComplete = goal.solvedQuestions >= goal.targetQuestions;
+                
+                return `
+                    <div class="goal-item ${isComplete ? 'completed' : ''}">
+                        <div class="goal-content">
+                            <div class="goal-text">
+                                ${goal.subject} - ${goal.difficulty} 
+                                <span class="question-counter">${goal.solvedQuestions}/${goal.targetQuestions}</span>
+                            </div>
+                            <div class="goal-time">${goal.notes ? '📌 ' + goal.notes : ''}</div>
+                            <div class="progress-bar" style="margin: 8px 0; margin-bottom: 0;">
+                                <div class="progress-fill" style="width: ${percentage}%">${percentage}%</div>
+                            </div>
+                        </div>
+                        <div class="goal-actions" style="flex-direction: column;">
+                            <button onclick="updateQuestionProgress(${goal.id}, -1)" class="btn-secondary">−</button>
+                            <button onclick="updateQuestionProgress(${goal.id}, 1)" class="btn-success">+</button>
+                            <button onclick="deleteQuestionGoal(${goal.id})" class="btn-danger">Del</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateStats() {
+            const completed = todayTargets.filter(t => t.completed).length;
+            const total = todayTargets.length;
+            const percentage = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+            document.getElementById('completedCount').textContent = completed;
+            document.getElementById('pendingCount').textContent = total - completed;
+            document.getElementById('progressFill').style.width = percentage + '%';
+            document.getElementById('progressFill').textContent = percentage + '%';
+
+            const totalQ = practiceGoals.reduce((sum, g) => sum + g.targetQuestions, 0);
+            const solvedQ = practiceGoals.reduce((sum, g) => sum + g.solvedQuestions, 0);
+            const qPercentage = totalQ === 0 ? 0 : Math.round((solvedQ / totalQ) * 100);
+
+            document.getElementById('totalQuestions').textContent = totalQ;
+            document.getElementById('solvedQuestions').textContent = solvedQ;
+            document.getElementById('questionProgressFill').style.width = qPercentage + '%';
+            document.getElementById('questionProgressFill').textContent = qPercentage + '%';
+        }
+
+        function checkAllComplete() {
+            const allTargetsComplete = todayTargets.length > 0 && todayTargets.every(t => t.completed);
+            const allQuestionsComplete = practiceGoals.length > 0 && practiceGoals.every(g => g.solvedQuestions >= g.targetQuestions);
+
+            const celebrationDiv = document.getElementById('celebrationSection');
+
+            if (allTargetsComplete && allQuestionsComplete && todayTargets.length > 0 && practiceGoals.length > 0) {
+                const quotes = [
+                    "Success in NEET is not about luck; it's about consistent hard work, smart strategy, and relentless determination. 🎯",
+                    "Every question you solve brings you one step closer to your white coat. Keep going! 🩺",
+                    "Doubt kills more dreams than failure ever will. Trust your preparation and keep moving forward. 💪",
+                    "The pain of discipline is temporary, but the pride of becoming a doctor is eternal. 🏆",
+                    "Dream it, believe it, achieve it. NEET success is waiting for you! ✨",
+                    "Don't count the hours you study; make the hours count. Quality over quantity always wins. 📚",
+                    "Your stethoscope is calling you from the future. Work hard today to answer that call tomorrow. 🔔",
+                    "The journey to NEET success is tough, but so are you. Keep pushing forward! 🚀",
+                    "Every drop of sweat during preparation will turn into a drop of joy when you see your name on the merit list. 😊",
+                    "Your dream of becoming a doctor is worth every sacrifice. Stay focused, stay determined, never give up. 🌟"
+                ];
+                const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+
+                celebrationDiv.innerHTML = `
+                    <div class="celebration">
+                        <div class="celebration-emoji">🎉</div>
+                        <h3>All Goals Completed for Today!</h3>
+                        <p style="font-size: 16px; margin: 12px 0;">You crushed it today! Here's your motivation for tomorrow:</p>
+                        <div class="quote">"${randomQuote}"</div>
+                    </div>
+                `;
+            } else {
+                celebrationDiv.innerHTML = '';
+            }
+        }
+
+        function clearInputs() {
+            const container = document.getElementById('topicsContainer');
+            container.innerHTML = `
+                <div class="topic-row">
+                    <div class="form-group">
+                        <label for="topicName_0">Chapter/Topic *</label>
+                        <input type="text" id="topicName_0" class="topic-name" placeholder="e.g., Unit and Dimension" />
+                    </div>
+                    <div class="form-group">
+                        <label for="topicTime_0">Target Time *</label>
+                        <input type="time" id="topicTime_0" class="topic-time" />
+                    </div>
+                    <button class="btn-secondary" onclick="removeTopicRow(0)" style="align-self: flex-end; padding: 10px 12px; margin-bottom: 0;">−</button>
+                </div>
+            `;
+            topicRowCount = 1;
+            document.getElementById('notes').value = '';
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById(tab).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function saveToStorage() {
+            localStorage.setItem('todayTargets', JSON.stringify(todayTargets));
+            localStorage.setItem('carriedTargets', JSON.stringify(carriedTargets));
+            localStorage.setItem('practiceGoals', JSON.stringify(practiceGoals));
+        }
+
+        function loadFromStorage() {
+            todayTargets = JSON.parse(localStorage.getItem('todayTargets') || '[]');
+            carriedTargets = JSON.parse(localStorage.getItem('carriedTargets') || '[]');
+            practiceGoals = JSON.parse(localStorage.getItem('practiceGoals') || '[]');
+        }
+
+        // Initialize on load
+        init();
+    </script>
+
+
+</body></html>
